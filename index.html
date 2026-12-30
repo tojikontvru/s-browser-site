@@ -232,5 +232,44 @@ footer a:hover{color:var(--text)}
     </span>
   </div>
 </footer>
+<script>/* Tojik Cloud — новогоднее оформление сайта */
+(function () {
+	if (window.__nyInit) { return; }
+	window.__nyInit = true;
+	var CSS = '.ny-gar{position:fixed;top:0;left:0;right:0;height:14px;z-index:99999;pointer-events:none;background:radial-gradient(circle at 10px 6px,#ffd166 0 3px,transparent 4px),radial-gradient(circle at 34px 9px,#ff4d6d 0 3px,transparent 4px),radial-gradient(circle at 58px 6px,#2ee6a8 0 3px,transparent 4px);background-size:72px 14px;background-repeat:repeat-x;filter:drop-shadow(0 0 5px rgba(255,209,102,.85));animation:nytw 2s ease-in-out infinite alternate}@keyframes nytw{from{opacity:.55}to{opacity:1}}'
+		+ '.ny-snow{position:fixed;inset:0;pointer-events:none;z-index:99998;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 140px 80px,rgba(147,197,253,.85),transparent),radial-gradient(2px 2px at 260px 160px,#fff,transparent),radial-gradient(1.5px 1.5px at 80px 240px,#fff,transparent),radial-gradient(2px 2px at 340px 320px,rgba(147,197,253,.85),transparent),radial-gradient(1.5px 1.5px at 200px 380px,#fff,transparent);background-size:400px 400px;animation:nysf 18s linear infinite}@keyframes nysf{to{background-position:0 400px}}'
+		+ '.ny-badge{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99997;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:7px 13px;border-radius:999px;font:700 12px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#ffe9b0;background:linear-gradient(90deg,rgba(30,20,10,.92),rgba(50,18,26,.92));border:1px solid rgba(255,209,102,.55);box-shadow:0 10px 26px -10px rgba(255,209,102,.7),0 4px 14px rgba(2,6,23,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:nybob 4.5s ease-in-out infinite;pointer-events:none}.ny-badge b{color:#fff;font-variant-numeric:tabular-nums}@keyframes nybob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@media(max-width:480px){.ny-badge{font-size:11px;padding:6px 10px;right:8px}}@media(prefers-reduced-motion:reduce){.ny-gar,.ny-snow,.ny-badge{animation:none!important}.ny-snow{display:none}}';
+	function boot() {
+		if (!document.body) { return; }
+		if (!document.getElementById('ny-style')) {
+			var st = document.createElement('style');
+			st.id = 'ny-style'; st.textContent = CSS;
+			document.head.appendChild(st);
+		}
+		if (!document.querySelector('.ny-gar')) {
+			var gar = document.createElement('div'); gar.className = 'ny-gar'; gar.setAttribute('aria-hidden', 'true'); document.body.appendChild(gar);
+		}
+		if (!document.querySelector('.ny-snow')) {
+			var sn = document.createElement('div'); sn.className = 'ny-snow'; sn.setAttribute('aria-hidden', 'true'); document.body.appendChild(sn);
+		}
+		if (!document.querySelector('.ny-badge')) {
+			var b = document.createElement('div'); b.className = 'ny-badge';
+			b.innerHTML = '🎄 С наступающим Новым 2027 годом! <b id="ny-cd"></b>';
+			document.body.appendChild(b);
+			var e = b.querySelector('#ny-cd');
+			var t = new Date('2027-01-01T00:00:00+05:00').getTime();
+			function p(n) { return (n < 10 ? '0' : '') + n; }
+			function u() {
+				var ms = t - Date.now();
+				if (ms <= 0) { e.textContent = '🎉'; return; }
+				var dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
+				e.textContent = dd + ' дн ' + p(hh) + ':' + p(mm) + ':' + p(ss);
+			}
+			u(); setInterval(u, 1000);
+		}
+	}
+	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+})();
+</script>
 </body>
 </html>
